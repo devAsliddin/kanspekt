@@ -14,42 +14,44 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Theme toggle
   const themeBtn = document.getElementById('themeToggle');
-  const savedTheme = localStorage.getItem('konspekt-theme') || 'dark';
+  const savedTheme = localStorage.getItem('konspekt-asliddin-theme') || 'light';
   document.documentElement.setAttribute('data-theme', savedTheme);
-  themeBtn.textContent = savedTheme === 'light' ? '🌙 Tungi rejim' : '☀️ Kunduzgi rejim';
+  themeBtn.textContent = savedTheme === 'light' ? '🌙 Tungi' : '☀️ Kunduzgi';
 
   themeBtn.addEventListener('click', () => {
     const curr = document.documentElement.getAttribute('data-theme');
     const next = curr === 'light' ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('konspekt-theme', next);
-    themeBtn.textContent = next === 'light' ? '🌙 Tungi rejim' : '☀️ Kunduzgi rejim';
+    localStorage.setItem('konspekt-asliddin-theme', next);
+    themeBtn.textContent = next === 'light' ? '🌙 Tungi' : '☀️ Kunduzgi';
   });
 
-  // Mobile sidebar
+  // Mobile sidebar (only if present)
   const sidebar = document.getElementById('sidebar');
   const menuBtn = document.getElementById('menuToggle');
-  menuBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    sidebar.classList.toggle('open');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (
-      window.innerWidth <= 900 &&
-      sidebar.classList.contains('open') &&
-      !sidebar.contains(e.target) &&
-      e.target !== menuBtn
-    ) {
-      sidebar.classList.remove('open');
-    }
-  });
-
-  document.querySelectorAll('.nav-item a').forEach(link => {
-    link.addEventListener('click', () => {
-      if (window.innerWidth <= 900) sidebar.classList.remove('open');
+  if (sidebar && menuBtn) {
+    menuBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sidebar.classList.toggle('open');
     });
-  });
+
+    document.addEventListener('click', (e) => {
+      if (
+        window.innerWidth <= 900 &&
+        sidebar.classList.contains('open') &&
+        !sidebar.contains(e.target) &&
+        e.target !== menuBtn
+      ) {
+        sidebar.classList.remove('open');
+      }
+    });
+
+    document.querySelectorAll('.nav-item a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (window.innerWidth <= 900) sidebar.classList.remove('open');
+      });
+    });
+  }
 
   // Search filter
   const searchInput = document.getElementById('searchInput');
@@ -84,14 +86,16 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateProgress() {
     const count = doneSet.size;
     const pct = Math.round((count / totalTopics) * 100);
-    document.getElementById('progressText').textContent = `${count} / ${totalTopics} mavzu (${pct}%)`;
-    document.getElementById('progressFill').style.width = `${pct}%`;
+    const pt = document.getElementById('progressText');
+    if (pt) pt.textContent = `${count} / ${totalTopics} (${pct}%)`;
+    const pf = document.getElementById('progressFill');
+    if (pf) pf.style.width = `${pct}%`;
 
     document.querySelectorAll('.done-toggle').forEach(btn => {
       const id = btn.dataset.topic;
       const isDone = doneSet.has(id);
       btn.classList.toggle('active', isDone);
-      btn.textContent = isDone ? '✓ O\'zlashtirildi' : 'Belgilash';
+      btn.textContent = isDone ? '✓ Yakunlandi' : 'Belgilash';
       const navLink = document.querySelector(`.nav-item a[href="#${id}"]`);
       if (navLink) navLink.classList.toggle('done', isDone);
     });

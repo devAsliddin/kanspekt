@@ -1,58 +1,57 @@
 <!DOCTYPE html>
-<html lang="uz" data-theme="dark">
+<html lang="uz" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kombinatorika va Algoritmlar — To'liq Interaktiv Konspekt</title>
+  <title>Sultonov Asliddin • Kombinatorika va Algoritmlar Konspekti</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" />
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <aside class="sidebar" id="sidebar">
-    <div class="sidebar-header">
-      <div class="brand">📘 Diskret Matematika</div>
-      <div class="brand-sub">Sultonov Asliddin • 1–11 Ma'ruzalar</div>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-wrap">
+        <div class="brand-logo">SA</div>
+        <div>
+          <div class="brand">Diskret Matematika • O'quv Portali</div>
+          <div class="brand-sub">Sultonov Asliddin • 1–11 Ma'ruzalar</div>
+        </div>
+      </div>
+      <div class="header-controls">
+        <input type="text" class="search-inline" id="searchInput" placeholder="Mavzu yoki formula..." />
+        <span class="progress-pill" id="progressText">0 / 11 (0%)</span>
+        <button class="btn" onclick="window.print()">🖨️ PDF</button>
+        <button class="btn" id="themeToggle">🌙 Tungi</button>
+      </div>
     </div>
-    <div class="search-box">
-      <input type="text" id="searchInput" placeholder="Mavzu yoki formula qidirish..." />
-    </div>
-    <ul class="nav-list">
-      <li class="nav-item"><a href="#mavzu-1"><span class="nav-num">1</span> To'plamlar va amallar</a></li>
-      <li class="nav-item"><a href="#mavzu-2"><span class="nav-num">2</span> Kombinatorika qoidalari</a></li>
-      <li class="nav-item"><a href="#mavzu-3"><span class="nav-num">3</span> Takrorlanmas kombinatorika</a></li>
-      <li class="nav-item"><a href="#mavzu-4"><span class="nav-num">4</span> Takroriy kombinatorika</a></li>
-      <li class="nav-item"><a href="#mavzu-5"><span class="nav-num">5</span> Paskal, Nyuton, Fibonachchi</a></li>
-      <li class="nav-item"><a href="#mavzu-6"><span class="nav-num">6</span> Backtracking va DFS</a></li>
-      <li class="nav-item"><a href="#mavzu-7"><span class="nav-num">7</span> Hosil qiluvchi funksiyalar</a></li>
-      <li class="nav-item"><a href="#mavzu-8"><span class="nav-num">8</span> Graflar nazariyasiga kirish</a></li>
-      <li class="nav-item"><a href="#mavzu-9"><span class="nav-num">9</span> Graf ma'lumot tuzilmalari</a></li>
-      <li class="nav-item"><a href="#mavzu-10"><span class="nav-num">10</span> Graf amallari, Eyler, Gamilton</a></li>
-      <li class="nav-item"><a href="#mavzu-11"><span class="nav-num">11</span> Daraxtlar va Ostov daraxti</a></li>
-      <li class="nav-item"><a href="#interactive-tools"><span class="nav-num">⚡</span> Kalkulyator va Testlar</a></li>
-    </ul>
-    <div class="sidebar-footer">
-      <div>O'zlashtirish: <strong id="progressText">0 / 11 mavzu (0%)</strong></div>
-      <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
-    </div>
-  </aside>
+    <nav class="pill-nav-wrap">
+      <ul class="pill-nav">
+        <li class="nav-item"><a href="#mavzu-1"><span class="nav-num">1.</span> To'plamlar</a></li>
+        <li class="nav-item"><a href="#mavzu-2"><span class="nav-num">2.</span> Qoidalar</a></li>
+        <li class="nav-item"><a href="#mavzu-3"><span class="nav-num">3.</span> Takrorlanmas</a></li>
+        <li class="nav-item"><a href="#mavzu-4"><span class="nav-num">4.</span> Takroriy</a></li>
+        <li class="nav-item"><a href="#mavzu-5"><span class="nav-num">5.</span> Paskal &amp; Nyuton</a></li>
+        <li class="nav-item"><a href="#mavzu-6"><span class="nav-num">6.</span> Backtracking</a></li>
+        <li class="nav-item"><a href="#mavzu-7"><span class="nav-num">7.</span> Hosil qiluvchi</a></li>
+        <li class="nav-item"><a href="#mavzu-8"><span class="nav-num">8.</span> Graflar</a></li>
+        <li class="nav-item"><a href="#mavzu-9"><span class="nav-num">9.</span> Matritsalar</a></li>
+        <li class="nav-item"><a href="#mavzu-10"><span class="nav-num">10.</span> Eyler &amp; Gamilton</a></li>
+        <li class="nav-item"><a href="#mavzu-11"><span class="nav-num">11.</span> Daraxtlar &amp; MST</a></li>
+        <li class="nav-item"><a href="#interactive-tools"><span class="nav-num">⚡</span> Amaliyot</a></li>
+      </ul>
+    </nav>
+  </header>
 
   <main class="main">
-    <header class="topbar">
-      <button class="menu-btn" id="menuToggle">☰ Mavzular</button>
-      <div class="topbar-actions">
-        <button class="btn" onclick="window.print()">🖨️ Chop etish / PDF</button>
-        <button class="btn" id="themeToggle">☀️ Kunduzgi rejim</button>
-      </div>
-    </header>
-
     <div class="content">
       <section class="hero">
-        <h1>Kombinatorika va Algoritmlar — To'liq Konspekt</h1>
-        <p><strong>Talaba: Sultonov Asliddin</strong> • Tashkent International University • O'qituvchi: Axmedov Dilshod Mashrabovich (2026). Barcha 11 ta ma'ruza va amaliyot mashg'ulotlari bo'yicha nazariya, formulalar, Python kodlar, IT tatbiqlar va interaktiv mashqlar.</p>
+        <div class="hero-eyebrow">Tashkent International University • 2026</div>
+        <h1>Kombinatorika va Algoritmlar — Akademik Konspekt</h1>
+        <p><strong>Tayyorladi: Sultonov Asliddin</strong> • O'qituvchi: Axmedov Dilshod Mashrabovich. 1–11-ma'ruzalar va amaliyot mashg'ulotlari bo'yicha nazariya, formulalar, Python/SymPy kodlar hamda interaktiv mashqlar to'plami.</p>
         <div class="hero-badges">
-          <span class="badge">👤 Sultonov Asliddin</span>
+          <span class="badge badge-author">👤 Sultonov Asliddin</span>
           <span class="badge">11 ta Ma'ruza</span>
           <span class="badge">KaTeX Formulalar</span>
           <span class="badge">Python &amp; SymPy &amp; NetworkX</span>
@@ -444,6 +443,6 @@ print("Usullar soni:", uchta_zar.coeff(x**10))  # 27</pre>
     </div>
   </main>
 
-  <script src="app.js?v=3"></script>
+  <script src="app.js?v=4"></script>
 </body>
 </html>
